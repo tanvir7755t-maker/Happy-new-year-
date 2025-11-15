@@ -1,0 +1,709 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2024!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .menu-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+        }
+        
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .menu-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            width: 250px;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0,
+            0.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+        }
+        
+        .menu-content.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .menu-item {
+            padding: 15px 20px;
+            color: #333;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+                .menu-item:hover {
+            background: rgba(26, 42, 108, 0.1);
+            padding-left: 25px;
+        }
+        
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .year {
+            font-size: 8rem;
+            font-weight: bold;
+            margin: 30px 0;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6; }
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 2s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+                .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            animation: explode 1.5s forwards;
+        }
+        
+        @keyframes explode {
+            0% { transform: translateY(100vh); opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(var(--y)) translateX(var(--x)); opacity: 0; }
+        }
+                .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .balloons {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+          .balloon {
+            width: 60px;
+            height: 70px;
+            border-radius: 50%;
+            position: relative;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .balloon:nth-child(1) { 
+            background: radial-gradient(circle at 30% 30%, #ff5252, #b33939);
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) { 
+            background: radial-gradient(circle at 30% 30%, #33d9b2, #218c74);
+            animation-delay: 1s;
+        }
+              .balloon:nth-child(3) { 
+            background: radial-gradient(circle at 30% 30%, #ffb142, #cc8e35);
+            animation-delay: 2s;
+        }
+        
+        .balloon:nth-child(4) { 
+            background: radial-gradient(circle at 30% 30%, #706fd3, #474787);
+            animation-delay: 3s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(-40px) rotate(0deg); }
+            75% { transform: translateY(-20px) rotate(-5deg); }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff0;
+            opacity: 0.8;
+            animation: confettiFall 5s linear forwards;
+        }
+           @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        .btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .btn:hover {
+            background: white;
+            color: #1a2a6c;
+            transform: scale(1.05);
+        }
+        
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: left;
+        }
+            .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .wishes-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+            .contact-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .year { font-size: 5rem; }
+            .message { font-size: 1.2rem; }
+            .countdown { gap: 10px; }
+            .countdown-item { min-width: 60px; padding: 10px; }
+            .countdown-number { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu -->
+    <div class="menu-container">
+        <div class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+            Menu
+        </div>
+        <div class="menu-content" id="menuContent">
+            <div class="menu-item" data-action="home">
+                <i class="fas fa-home"></i>
+                Home
+            </div>
+            <div class="menu-item" data-action="wishes">
+                <i class="fas fa-star"></i>
+                New Year Wishes
+            </div>
+            <div class="menu-item" data-action="countdown">
+                <i class="fas fa-clock"></i>
+                Countdown Timer
+            </div>
+            <div class="menu-item" data-action="fireworks">
+                <i class="fas fa-fire"></i>
+                Fireworks Show
+            </div>
+            <div class="menu-item" data-action="sendwish">
+                <i class="fas fa-share"></i>
+                Send Wish
+            </div>
+            <div class="menu-item" data-action="about">
+                <i class="fas fa-info-circle"></i>
+                About
+            </div>
+        </div>
+    </div>
+       <div class="fireworks" id="fireworks"></div>
+    
+    <div class="container">
+        <h1>Happy New Year!</h1>
+        <div class="year" id="year">2024</div>
+        
+        <div class="message">
+            Wishing you a year filled with joy, success, and new opportunities. 
+            May all your dreams come true in the coming year!
+        </div>
+        
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">Days</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Seconds</div>
+            </div>
+        </div>
+          <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        
+        <button class="btn" id="celebrateBtn">Celebrate More!</button>
+        
+        <!-- Content Sections -->
+        <div class="content-section" id="wishesSection">
+            <h2><i class="fas fa-star"></i> New Year Wishes</h2>
+            <div class="wishes-text">
+                <p>As the New Year approaches, I want to extend my warmest wishes to you and your loved ones. May this year bring you boundless joy, prosperity, and success in all your endeavors. Let the coming year be a canvas of beautiful moments, painted with the colors of happiness and love.</p>
+                
+                <p>May you find the strength to overcome challenges and the wisdom to appreciate life's simple pleasures. May your heart be filled with gratitude, your mind with positivity, and your days with laughter. I hope the New Year brings you closer to your dreams and aspirations, opening new doors of opportunities.</p>
+                    <p>Remember to cherish every moment, celebrate small victories, and spread kindness wherever you go. May your relationships flourish, your health remain strong, and your spirit stay vibrant throughout the year. Here's to new beginnings, fresh starts, and the wonderful journey that awaits you in the coming year!</p>
+                
+                <p>Wishing you a spectacular New Year filled with love, peace, and unforgettable memories. Happy New Year!</p>
+            </div>
+        </div>
+        
+        <div class="content-section" id="countdownSection">
+            <h2><i class="fas fa-clock"></i> Countdown to New Year</h2>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="countdownDays">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="countdownHours">00</div>
+                    <div
+                    class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="countdownMinutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="countdownSeconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; text-align: center;">The countdown above shows the time remaining until the New Year begins. Get ready to celebrate!</p>
+        </div>
+        
+        <div class="content-section" id="aboutSection">
+            <h2><i class="fas fa-info-circle"></i> About & Contact</h2>
+            <div class="about-text">
+                <p>This New Year celebration webpage is created to spread joy and happiness as we welcome the new year. We hope you enjoy the animations, fireworks, and festive atmosphere.</p>
+                
+                <p>If you're experiencing any issues with the webpage or have any complaints, suggestions, or feedback, please don't hesitate to contact us. We value your opinion and would love to hear from you.</p>
+            </div>
+              <div class="contact-info">
+                <h3>Contact Information:</h3>
+                <a href="https://www.facebook.com/tanvir.hossen.129081" class="contact-link" target="_blank">
+                    <i class="fab fa-facebook"></i>
+                    Facebook: Tanvir Hossen
+                </a>
+                <a href="https://wa.me/8801309707755" class="contact-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp: 01309707755
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Debug information
+        console.log("Script started loading...");
+        
+        // Menu functionality
+        const menuBtn = document.getElementById('menuBtn');
+        const menuContent = document.getElementById('menuContent');
+        
+        console.log("Menu button:", menuBtn);
+        console.log("Menu content:", menuContent);
+              if (menuBtn && menuContent) {
+            menuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                console.log("Menu button clicked");
+                menuContent.classList.toggle('active');
+            });
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.menu-container')) {
+                    menuContent.classList.remove('active');
+                }
+            });
+        } else {
+            console.error("Menu elements not found!");
+        }
+        
+        // Menu item actions
+        const menuItems = document.querySelectorAll('.menu-item');
+        const contentSections = document.querySelectorAll('.content-section');
+        
+        console.log("Menu items found:", menuItems.length);
+        console.log("Content sections found:", contentSections.length);
+        
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const action = this.getAttribute('data-action');
+                console.log("Menu item clicked:", action);
+                handleMenuAction(action);
+                menuContent.classList.remove('active');
+            });
+        });
+           function handleMenuAction(action) {
+            console.log("Handling menu action:", action);
+            
+            // Hide all content sections first
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            switch(action) {
+                case 'home':
+                    console.log("Showing home");
+                    break;
+                case 'wishes':
+                    console.log("Showing wishes section");
+                    document.getElementById('wishesSection').classList.add('active');
+                    break;
+                case 'countdown':
+                    console.log("Showing countdown section");
+                    document.getElementById('countdownSection').classList.add('active');
+                    break;
+                case 'fireworks':
+                    console.log("Starting fireworks show");
+                    createFireworksShow();
+                    break;
+                case 'sendwish':
+                    console.log("Sending wish");
+                    sendWish();
+                    break;
+                case 'about':
+                    console.log("Showing about section");
+                      document.getElementById('aboutSection').classList.add('active');
+                    break;
+            }
+        }
+        
+        // Send Wish functionality
+        function sendWish() {
+            console.log("Send wish function called");
+            // Copy webpage link to clipboard
+            const webpageLink = window.location.href;
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(webpageLink).then(function() {
+                    console.log("Link copied to clipboard");
+                    alert('Webpage link copied to clipboard! Opening Facebook Messenger...');
+                                 // Open Facebook messenger to the specified ID
+                    window.open('https://www.facebook.com/messages/t/tanvir.hossen.129081', '_blank');
+                }).catch(function(err) {
+                    console.error('Could not copy text: ', err);
+                    alert('Could not copy link. Please manually copy the URL and send it to https://www.facebook.com/tanvir.hossen.129081');
+                });
+            } else {
+                // Fallback for browsers that don't support clipboard API
+                console.log("Clipboard API not supported, using fallback");
+                const textArea = document.createElement('textarea');
+                textArea.value = webpageLink;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                alert('Webpage link copied to clipboard! Opening Facebook Messenger...');
+                window.open('https://www.facebook.com/messages/t/tanvir.hossen.129081', '_blank');
+            }
+        }
+        
+        // Set current year
+        const currentYear = new Date().getFullYear() + 1;
+        document.getElementById('year').textContent = currentYear;
+        console.log("Year set to:", currentYear);
+        
+        // Countdown to next year
+        function updateCountdown() {
+            const now = new Date();
+            const nextYear = new Date().getFullYear() + 1;
+            const newYear = new Date(`January 1, ${nextYear} 00:00:00`);
+            const diff = newYear - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                console.log(`Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`);
+            
+            // Update main countdown
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            
+            // Update countdown section if visible
+            document.getElementById('countdownDays').textContent = days.toString().padStart(2, '0');
+            document.getElementById('countdownHours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('countdownMinutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('countdownSeconds').textContent = seconds.toString().padStart(2, '0');
+        }
+           // Start the countdown immediately
+        console.log("Starting countdown timer...");
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Fireworks animation
+        function createFirework() {
+            const fireworksContainer = document.getElementById('fireworks');
+            if (!fireworksContainer) {
+                console.error("Fireworks container not found!");
+                return;
+            }
+            
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight / 2;
+              firework.style.left = `${x}px`;
+            firework.style.setProperty('--x', `${Math.random() * 100 - 50}px`);
+            firework.style.setProperty('--y', `${y}px`);
+            
+            const colors = ['#ff5252', '#33d9b2', '#ffb142', '#706fd3', '#ff793f'];
+            firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            fireworksContainer.appendChild(firework);
+            
+            setTimeout(() => {
+                if (firework.parentNode) {
+                    firework.remove();
+                }
+            }, 1500);
+        }
+        
+        // Special fireworks show
+        function createFireworksShow() {
+            console.log("Creating fireworks show");
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createFirework();
+                    createConfetti();
+                }, i * 100);
+            }
+        }
+   // Confetti animation
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            const left = Math.random() * window.innerWidth;
+            const delay = Math.random() * 5;
+            const duration = 3 + Math.random() * 5;
+            
+            confetti.style.left = `${left}px`;
+            confetti.style.animationDelay = `${delay}s`;
+            confetti.style.animationDuration = `${duration}s`;
+            
+            const colors = ['#ff5252', '#33d9b2', '#ffb142', '#706fd3', '#ff793f', '#fffa65'];
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                if (confetti.parentNode) {
+                    confetti.remove();
+                }
+            }, duration * 1000);
+        }
+           // Background fireworks
+        console.log("Starting background animations...");
+        setInterval(createFirework, 500);
+        setInterval(createConfetti, 300);
+        
+        // Celebrate button
+        const celebrateBtn = document.getElementById('celebrateBtn');
+        if (celebrateBtn) {
+            celebrateBtn.addEventListener('click', function() {
+                console.log("Celebrate button clicked");
+                createFireworksShow();
+            });
+        } else {
+            console.error("Celebrate button not found!");
+        }
+        
+        // Initialize the page
+        console.log("Happy New Year webpage loaded successfully!");
+        console.log("All functionality should be working now");
+    </script>
+</body>
+</html>
